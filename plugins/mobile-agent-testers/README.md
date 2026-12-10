@@ -21,6 +21,16 @@ Then ask Claude: "set up mobile agent testers for my app". The `setup` skill
 creates the testers repo from the template, points it at your app, writes
 personas for your audience and runs the first batch.
 
+To investigate and fix a bug in the current repository, ask Claude Code:
+
+```
+Use the bug-fixer agent to investigate and fix [describe the bug].
+```
+
+The agent traces the cause, makes a focused fix, adds a regression test when
+practical, and runs relevant existing checks. It asks before launching any
+hosted mobile-agent workflow, which may incur charges.
+
 Network: the workflow runs on GitHub Actions and calls the Claude API from
 there. The plugin itself only runs `gh`, `git` and the scripts of the template.
 It never reads your credentials: you type them into the setup script in your
